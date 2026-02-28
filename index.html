@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>دليل العميل — ربط نظام POS بهيئة الزكاة والدخل (ZATCA)</title>
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Arabic-friendly font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- PDF libs (CDN) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+
+  <script defer src="script.js"></script>
+</head>
+
+<body>
+  <!-- Topbar -->
+  <header class="topbar no-print" role="banner">
+    <div class="container topbar__inner">
+      <div class="brand" aria-label="عنوان الدليل">
+        <div class="brand__dot" aria-hidden="true"></div>
+        <div class="brand__text">
+          <div class="brand__title">دليل العميل</div>
+          <div class="brand__sub">ربط نظام POS بهيئة الزكاة والدخل (ZATCA)</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btnTheme" class="btn" type="button" aria-pressed="false" title="تبديل الوضع">
+          🌙 داكن
+        </button>
+
+        <button id="btnPdf" class="btn btn-primary" type="button" title="تحميل الملف PDF">
+          ⬇️ تحميل PDF
+        </button>
+
+        <button id="btnPrint" class="btn" type="button" title="طباعة ثم Save as PDF">
+          🖨️ طباعة
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Layout -->
+  <div class="layout container">
+    <!-- Sidebar / TOC -->
+    <aside class="sidebar no-print" aria-label="فهرس المحتوى">
+      <div class="sidebar__card">
+        <div class="sidebar__title">المحتوى</div>
+
+        <div class="search">
+          <input id="tocSearch" type="search" placeholder="ابحث داخل العناوين..." aria-label="بحث داخل العناوين" />
+        </div>
+
+        <nav id="toc" class="toc" aria-label="روابط الأقسام"></nav>
+
+        <div class="sidebar__hint muted">
+          اختصار لوحة المفاتيح: <kbd>/</kbd> للبحث، <kbd>t</kbd> للوضع، <kbd>g</kbd> للأعلى.
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main" role="main">
+      <!-- This is the area we export to PDF -->
+      <article id="doc" class="doc">
+        <section class="hero" id="top">
+          <div class="hero__title">
+            <h1>دليل العميل — ربط نظام POS بهيئة الزكاة والدخل (ZATCA)</h1>
+            <p class="muted">
+              يشرح الدليل: التسجيل لأول مرة، الاستخدام اليومي، الحالات الخاصة، وتجديد الشهادة ومتابعة الفواتير.
+            </p>
+
+            <div class="hero__meta">
+              <span class="chip">اللغة: عربي</span>
+              <span class="chip">RTL</span>
+              <span class="chip">إصدار: 1.1</span>
+            </div>
+          </div>
+
+          <div class="hero__cta no-print">
+            <div class="quick">
+              <button class="quick__btn" data-jump="#req">✅ المتطلبات</button>
+              <button class="quick__btn" data-jump="#phase1">🧩 التسجيل</button>
+              <button class="quick__btn" data-jump="#daily">🧾 اليومي</button>
+              <button class="quick__btn" data-jump="#support">📞 الدعم</button>
+            </div>
+
+            <div class="progress" aria-label="مؤشر التقدم بالقراءة">
+              <div class="progress__bar" id="progressBar"></div>
+            </div>
+          </div>
+        </section>
+
+        <hr class="sep" />
+
+        <section id="req" data-title="المتطلبات قبل البدء">
+          <h2>ما الذي ستحتاجه قبل البدء؟</h2>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>المتطلب</th>
+                  <th>التفاصيل</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>✅ حساب في بوابة Fatoora</td>
+                  <td><a href="https://fatoora.zatca.gov.sa" target="_blank" rel="noreferrer">https://fatoora.zatca.gov.sa</a></td>
+                </tr>
+                <tr>
+                  <td>✅ الرقم الضريبي للمنشأة</td>
+                  <td>15 رقماً يبدأ وينتهي بـ 3</td>
+                </tr>
+                <tr>
+                  <td>✅ رقم السجل التجاري</td>
+                  <td>موثق من وزارة التجارة</td>
+                </tr>
+                <tr>
+                  <td>✅ بيانات العنوان الوطني</td>
+                  <td>رقم المبنى، الشارع، الحي، المدينة، الرمز البريدي</td>
+                </tr>
+                <tr>
+                  <td>✅ صلاحية المدير أو المفوض</td>
+                  <td>للتوقيع الإلكتروني على بوابة Fatoora</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <hr class="sep" />
+
+        <section id="phase1" data-title="المرحلة الأولى: التسجيل لأول مرة">
+          <h2>المرحلة الأولى: التسجيل لأول مرة</h2>
+
+          <div class="stepper">
+            <div class="stepper__item">
+              <div class="stepper__badge">1</div>
+              <div class="stepper__content card">
+                <h3>الخطوة 1 — إضافة الفرع في النظام</h3>
+                <p class="muted">من لوحة الإدارة في نظامنا:</p>
+                <ol>
+                  <li>اذهب إلى <strong>الإعدادات ← الفروع</strong></li>
+                  <li>أضف فرعاً جديداً وأدخل بيانات العنوان كاملة</li>
+                  <li>احفظ ولاحظ <strong>رقم الفرع</strong> (Stock Location ID)</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="stepper__item">
+              <div class="stepper__badge">2</div>
+              <div class="stepper__content card">
+                <h3>الخطوة 2 — الحصول على رمز OTP من بوابة Fatoora</h3>
+
+                <div class="callout callout-warn">
+                  <div class="callout__icon">⏰</div>
+                  <div class="callout__body">
+                    <strong>تنبيه:</strong> رمز OTP صالح لمدة ساعة واحدة فقط. أكمل الخطوة التالية فوراً بعد الحصول عليه.
+                  </div>
+                </div>
+
+                <ol>
+                  <li>ادخل على <a href="https://fatoora.zatca.gov.sa" target="_blank" rel="noreferrer">https://fatoora.zatca.gov.sa</a></li>
+                  <li>سجّل الدخول بحسابك</li>
+                  <li>من القائمة اختر <strong>"الأجهزة"</strong> أو <strong>"EGS"</strong></li>
+                  <li>انقر <strong>"إضافة جهاز جديد"</strong></li>
+                  <li>سيظهر لك رمز OTP مكون من <strong>6 أرقام</strong> — احفظه</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="stepper__item">
+              <div class="stepper__badge">3</div>
+              <div class="stepper__content card">
+                <h3>الخطوة 3 — تسجيل الفرع في النظام</h3>
+                <ol>
+                  <li>من لوحة الإدارة اذهب إلى <strong>الإعدادات ← ZATCA ← تسجيل فرع</strong></li>
+                  <li>اختر الفرع المراد تسجيله</li>
+                  <li>
+                    أدخل بيانات المنشأة:
+                    <ul>
+                      <li>الاسم التجاري الرسمي</li>
+                      <li>الرقم الضريبي</li>
+                      <li>رقم السجل التجاري</li>
+                    </ul>
+                  </li>
+                  <li>
+                    اختر <strong>بيئة التشغيل:</strong>
+                    <ul class="inline-tags">
+                      <li><code>اختبار (Sandbox)</code> — للتجربة فقط</li>
+                      <li><code>محاكاة (Simulation)</code> — للاختبار الحقيقي</li>
+                      <li><code>إنتاج (Production)</code> — للبيع الفعلي</li>
+                    </ul>
+                  </li>
+                  <li>أدخل <strong>رمز OTP</strong> من الخطوة السابقة</li>
+                  <li>انقر <strong>"تسجيل"</strong></li>
+                </ol>
+
+                <div class="callout callout-info">
+                  <div class="callout__icon">⚙️</div>
+                  <div class="callout__body">
+                    <strong>سيقوم النظام تلقائياً بـ:</strong>
+                    <ul>
+                      <li>توليد شهادة رقمية (CSR)</li>
+                      <li>التواصل مع هيئة الزكاة والتحقق منها</li>
+                      <li>اختبار الاتصال بـ 3 فواتير تجريبية</li>
+                      <li>الحصول على شهادة الإنتاج النهائية</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stepper__item">
+              <div class="stepper__badge">4</div>
+              <div class="stepper__content card">
+                <h3>الخطوة 4 — التحقق من نجاح التسجيل</h3>
+                <p>من <strong>الإعدادات ← ZATCA ← حالة الفروع</strong>، يجب أن ترى:</p>
+
+                <pre class="codeblock" aria-label="مثال حالة فرع">
+✅ الفرع: فرع الرياض
+   الحالة: مفعّل (Active)
+   البيئة: Production
+   انتهاء الشهادة: 2027-02-28
+                </pre>
+
+                <div class="callout callout-success">
+                  <div class="callout__icon">🎉</div>
+                  <div class="callout__body">
+                    <strong>تهانينا!</strong> الفرع جاهز لإصدار الفواتير الإلكترونية الموافقة لـ ZATCA.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <hr class="sep" />
+
+        <section id="daily" data-title="المرحلة الثانية: الاستخدام اليومي">
+          <h2>المرحلة الثانية: الاستخدام اليومي</h2>
+
+          <div class="card">
+            <h3>كيف يعمل النظام بعد التسجيل؟</h3>
+            <p><strong>لا يحتاج الكاشير إلى أي إجراء إضافي.</strong></p>
+
+            <p class="muted">عند إتمام عملية البيع:</p>
+            <ol>
+              <li>يطبع النظام الفاتورة بشكل طبيعي</li>
+              <li><strong>تلقائياً</strong> يرسل النظام الفاتورة لهيئة الزكاة</li>
+              <li><strong>تلقائياً</strong> يطبع رمز QR على الفاتورة</li>
+            </ol>
+
+            <div class="flow" aria-label="مخطط تدفق">
+              <div class="flow__box">الكاشير يضغط "إتمام"</div>
+              <div class="flow__arrow">↓ تلقائي</div>
+              <div class="flow__box">النظام يرسل لـ ZATCA</div>
+              <div class="flow__arrow">↓ تلقائي</div>
+              <div class="flow__box">الفاتورة تُطبع بـ QR</div>
+            </div>
+          </div>
+        </section>
+
+        <hr class="sep" />
+
+        <section id="special" data-title="حالات خاصة">
+          <h2>حالات خاصة</h2>
+
+          <div class="grid2">
+            <div class="card">
+              <h3>لو انقطع الإنترنت أثناء البيع؟</h3>
+              <ul>
+                <li>الفاتورة <strong>تُحفظ محلياً</strong> في النظام</li>
+                <li>بعد عودة الاتصال، يُرسلها النظام <strong>تلقائياً</strong> لهيئة الزكاة</li>
+                <li>لا يحتاج الكاشير لأي تدخل</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3>الفواتير المرتجعة (إشعار دائن)؟</h3>
+              <ul>
+                <li>أنشئ المرتجع بشكل طبيعي من النظام مع ذكر رقم الفاتورة الأصلية</li>
+                <li>النظام يرسله لـ ZATCA تلقائياً</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <hr class="sep" />
+
+        <section id="maint" data-title="المرحلة الثالثة: الصيانة السنوية">
+          <h2>المرحلة الثالثة: الصيانة السنوية</h2>
+
+          <div class="card">
+            <h3>تجديد الشهادة</h3>
+            <p>الشهادة صالحة لمدة سنة. <strong>قبل انتهائها بـ 30 يوماً:</strong></p>
+            <ul>
+              <li>سيُرسل لك النظام <strong>تنبيهاً تلقائياً</strong></li>
+              <li>اذهب إلى بوابة Fatoora واحصل على OTP جديد</li>
+              <li>من لوحة الإدارة: <strong>ZATCA ← تجديد الشهادة</strong></li>
+              <li>أدخل OTP الجديد وانقر "تجديد"</li>
+            </ul>
+          </div>
+        </section>
+
+        <hr class="sep" />
+
+        <section id="track" data-title="متابعة الفواتير المرسلة">
+          <h2>متابعة الفواتير المرسلة</h2>
+
+          <div class="card">
+            <p>من لوحة الإدارة: <strong>التقارير ← سجل ZATCA</strong></p>
+            <p class="muted">ستجد الحالات التالية:</p>
+
+            <ul class="status-list">
+              <li><span class="badge b-ok">✅ PASS</span> تم القبول من ZATCA</li>
+              <li><span class="badge b-warn">⚠️ WARNING</span> قُبلت مع تحذيرات (لا تحتاج إجراء)</li>
+              <li><span class="badge b-bad">❌ FAILED</span> رُفضت (تواصل مع الدعم الفني)</li>
+              <li><span class="badge b-pend">🖐 PENDING</span> في الانتظار (يُرسل تلقائياً)</li>
+            </ul>
+          </div>
+        </section>
+
+        <hr class="sep" />
+
+        <section id="faq" data-title="الأسئلة الشائعة">
+          <h2>الأسئلة الشائعة</h2>
+
+          <div class="faq">
+            <details open>
+              <summary>س: هل يجب تسجيل كل جهاز كاشير منفصل؟</summary>
+              <p>لا. يكفي تسجيل الفرع مرة واحدة، وكل أجهزة الكاشير في الفرع تستخدم نفس الشهادة.</p>
+            </details>
+
+            <details>
+              <summary>س: ماذا لو رفضت ZATCA فاتورة؟</summary>
+              <p>تواصل مع فريق الدعم الفني فوراً. النظام يحفظ تفاصيل الخطأ ويسهّل التشخيص.</p>
+            </details>
+
+            <details>
+              <summary>س: هل بيانات العملاء مطلوبة؟</summary>
+              <p>
+                للفواتير الشخصية (B2C) مثل التجزئة: لا، اسم "عميل نقدي" كافٍ.<br />
+                للفواتير بين الشركات (B2B): نعم، يجب إدخال الرقم الضريبي للشركة المشترية.
+              </p>
+            </details>
+
+            <details>
+              <summary>س: كيف أعرف أن الفاتورة وصلت لـ ZATCA؟</summary>
+              <p>رمز QR الموجود على الفاتورة يُثبت قبولها. يمكن أيضاً مراجعة سجل ZATCA في لوحة الإدارة.</p>
+            </details>
+
+            <details>
+              <summary>س: هل يمكن استخدام النظام بيئة الاختبار قبل الإنتاج؟</summary>
+              <p>نعم، ننصح باستخدام بيئة <strong>Sandbox</strong> أولاً للتأكد من عمل كل شيء صحيح قبل التحويل للإنتاج.</p>
+            </details>
+          </div>
+        </section>
+
+        <hr class="sep" />
+
+        <section id="support" data-title="معلومات الدعم الفني">
+          <h2>معلومات الدعم الفني</h2>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>القناة</th>
+                  <th>التفاصيل</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>📞 الهاتف</td>
+                  <td>[رقم الدعم]</td>
+                </tr>
+                <tr>
+                  <td>📧 البريد</td>
+                  <td>[بريد الدعم]</td>
+                </tr>
+                <tr>
+                  <td>⏰ أوقات العمل</td>
+                  <td>الأحد – الخميس، 8ص – 5م</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-info">
+            <div class="callout__icon">🧾</div>
+            <div class="callout__body">
+              <strong>عند التواصل أخبرنا بـ:</strong>
+              <ul>
+                <li>رقم الفرع (Stock Location ID)</li>
+                <li>رقم الفاتورة المتأثرة</li>
+                <li>رسالة الخطأ إن وُجدت</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <div class="muted">© دليل العميل — ZATCA Integration</div>
+          <a class="no-print" href="#top">الرجوع للأعلى ↑</a>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <!-- Floating help + toast -->
+  <button class="fab no-print" id="fabTop" title="للأعلى">↑</button>
+  <div class="toast no-print" id="toast" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
